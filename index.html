@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F4F4">
+  <meta name="description" content="Deepak Gupta — Frontend Developer">
+  <title>Deepak Gupta — Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F4F4F4;
+      --ink: #111111;
+      --muted: #535650;
+      --line: #111111;
+      --wash: rgba(17,17,17,.055);
+      --spray: rgba(17,17,17,.17);
+      --mint: #2DD4BF;
+      --yellow: #EFE88A;
+      --gradient: linear-gradient(112deg, var(--mint), var(--yellow));
+      --skill-color: #111111;
+      --skill-ink: #F4F4F4;
+      --button-shadow: #111111;
+      --grain: rgba(0,0,0,.15);
+      --detail-bg: #F4F4F4;
+      --transition: 320ms cubic-bezier(.2,.75,.25,1);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #111111;
+      --ink: #F4F4F4;
+      --muted: #b9b9b3;
+      --line: #F4F4F4;
+      --wash: rgba(244,244,244,.07);
+      --spray: rgba(45,212,191,.14);
+      --button-shadow: #F4F4F4;
+      --grain: rgba(255,255,255,.13);
+      --detail-bg: #111111;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{min-width:320px;min-height:100%;margin:0}
+    html{background:var(--paper);scroll-behavior:smooth}
+    body{min-height:100vh;min-height:100svh;color:var(--ink);background:var(--paper);font-family:"Plus Jakarta Sans",Arial,sans-serif;transition:background-color var(--transition),color var(--transition);overflow-x:hidden;position:relative;isolation:isolate}
+    body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(circle,var(--grain) 0 .55px,transparent .8px),radial-gradient(circle,var(--grain) 0 .45px,transparent .75px);background-position:0 0,1.5px 2px;background-size:4px 4px,5px 5px;mix-blend-mode:multiply}
+    html[data-theme="dark"] body::before{opacity:.23;mix-blend-mode:screen}
+    button{font:inherit;color:inherit}
+    .page{width:min(1240px,calc(100% - 64px));margin:0 auto;padding:20px 0 44px}
+    .topbar{height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-size:1.02rem;line-height:1;font-weight:700;letter-spacing:-.09em;text-decoration:none}
+    .brand span{letter-spacing:-.08em}
+    .theme-toggle{min-height:34px;padding:0 11px;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:0;background:transparent;font-size:.66rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:background-color var(--transition),color var(--transition),transform .18s ease}
+    .theme-toggle:hover{background:var(--ink);color:var(--paper)}
+    .theme-toggle:active{transform:translate(1px,1px)}
+    .toggle-mark{width:14px;height:14px;border:1px solid currentColor;border-radius:50%;display:block;position:relative}
+    .toggle-mark::after{content:"";position:absolute;width:7px;height:7px;right:-3px;top:-3px;border-radius:50%;background:var(--paper);border:1px solid currentColor}
+    html[data-theme="dark"] .toggle-mark::after{background:var(--ink)}
+    main{padding-top:30px}
+    .profile-card{position:relative;border:1px solid var(--line);background:var(--paper);transition:background-color var(--transition),color var(--transition),border-color var(--transition);isolation:isolate}
+    .profile-card::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(140deg,var(--wash),transparent 37%,transparent 72%,var(--wash));opacity:.6}
+    .hero-grid{min-height:375px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);border-bottom:1px solid var(--line)}
+    .identity{position:relative;padding:clamp(30px,5vw,62px) clamp(26px,5.4vw,70px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+    .eyebrow{display:flex;align-items:center;gap:13px;margin:0 0 24px;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .elbow{font-size:1.35rem;font-family:Georgia,serif;line-height:.5;transform:rotate(180deg);display:inline-block;font-weight:400}
+    .name-row{display:flex;align-items:flex-start;gap:16px;position:relative}
+    h1{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(5.1rem,10.4vw,9.1rem);line-height:.78;letter-spacing:-.055em;font-weight:400}
+    .wire-badge{flex:0 0 auto;width:37px;height:37px;margin-top:4px;color:var(--ink)}
+    .starburst{position:absolute;right:4%;top:-39px;font-size:2.2rem;font-family:Georgia,serif;font-weight:400;line-height:1;transform:rotate(12deg)}
+    .artwork{position:relative;min-height:375px;overflow:hidden;border-left:1px solid var(--line);display:grid;place-items:center}
+    .artwork::before{content:"";position:absolute;inset:5% 4%;background:radial-gradient(ellipse at 47% 53%,var(--spray),transparent 53%),radial-gradient(ellipse at 61% 42%,var(--spray),transparent 34%);filter:blur(12px);opacity:.9}
+    .artwork::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(var(--ink) .45px,transparent .7px);background-size:5px 5px;mask-image:radial-gradient(ellipse at center,#000 0 30%,transparent 70%)}
+    .shape-stage{position:relative;z-index:1;width:min(92%,500px);height:auto;overflow:visible}
+    .shape{transform-box:fill-box;transform-origin:center;animation:float-shape 6s ease-in-out infinite}
+    .shape-disc{animation-delay:-1.2s}.shape-cone{animation-delay:-3.2s}.shape-prism{animation-delay:-2.1s}
+    @keyframes float-shape{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+    .shape-line{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+    .shape-dot{fill:var(--ink);opacity:.76}
+    .hero-skill-logo{position:relative;z-index:2;width:clamp(120px,18vw,190px);height:clamp(120px,18vw,190px);color:var(--skill-color);filter:drop-shadow(0 12px 24px color-mix(in srgb,var(--skill-color) 18%,transparent));transform-origin:bottom left;transition:color .35s ease,transform .42s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+    .hero-skill-logo.is-exiting{transform:translate(115px,-8px) rotate(82deg) scale(.72);opacity:0}
+    .hero-skill-logo.is-entering{animation:logo-revolve-in .52s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes logo-revolve-in{from{transform:translate(-55px,85px) rotate(-110deg) scale(.62);opacity:0}to{transform:translate(0,0) rotate(0) scale(1);opacity:1}}
+    .skill-row{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+    .skill-button{position:relative;min-width:0;min-height:81px;border:0;border-right:1px solid var(--line);background:transparent;text-align:left;padding:18px 23px 20px 28px;cursor:pointer;font-size:.9rem;font-weight:600;letter-spacing:-.02em;transition:transform .18s ease,background .2s ease,color .2s ease}
+    .skill-button:last-child{border-right:0}
+    .skill-button::before{content:"";position:absolute;inset:9px 10px 11px 10px;border:1px solid var(--line);background:var(--paper);z-index:-1;transform:translate(4px,4px);transition:transform .18s ease,background .18s ease,border-color .18s ease}
+    .skill-button:hover{transform:translate(3px,3px)}
+    .skill-button:hover::before{transform:translate(1px,1px)}
+    .skill-button:active{transform:translate(5px,5px)}
+    .skill-button:active::before{transform:translate(0,0)}
+    .skill-button[aria-pressed="true"]{background:var(--skill-color);color:var(--skill-ink)}
+    .skill-button[aria-pressed="true"]::before{background:var(--skill-color);border-color:var(--skill-color);transform:translate(0,0)}
+    .skill-logo{width:18px;height:18px;display:inline-block;vertical-align:-4px;margin-right:8px;flex:none}
+    .skill-button[aria-pressed="true"] .skill-num{color:transparent;-webkit-text-stroke:1px var(--skill-ink)}
+    .wire-badge{color:var(--skill-color);transition:color .3s ease}.starburst{color:var(--skill-color);transition:color .3s ease}
+    .skill-button:focus-visible,.theme-toggle:focus-visible,.next-button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+    .skill-num{position:absolute;right:17px;top:14px;color:transparent;-webkit-text-stroke:1px var(--ink);font-size:1rem;font-weight:700;letter-spacing:-.06em}
+    .control-strip{display:grid;grid-template-columns:132px minmax(0,1fr) 198px;min-height:108px}
+    .index-cell,.description-cell,.next-cell{min-width:0;display:flex;align-items:center}
+    .index-cell{justify-content:center;border-right:1px solid var(--line);font-size:clamp(2.8rem,5vw,4.3rem);line-height:1;color:transparent;-webkit-text-stroke:1px var(--skill-color);font-weight:700;letter-spacing:-.09em;transition:-webkit-text-stroke-color .3s ease}
+    .description-cell{padding:20px 28px;font-size:.84rem;line-height:1.65;transition:opacity .2s ease,transform .2s ease}
+    .description-cell.is-changing{opacity:0;transform:translateY(5px)}
+    .next-cell{justify-content:center;border-left:1px solid var(--line);padding:14px}
+    .next-button{width:100%;height:48px;display:flex;justify-content:center;align-items:center;gap:14px;border:1px solid var(--line);background:var(--gradient);color:#111;font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:transform .18s ease,filter .2s ease}
+    .next-button:hover{transform:translateY(-2px);filter:saturate(1.12)}
+    .next-button:active{transform:translateY(1px)}
+    .arrow{font-size:1.1rem;line-height:1}
+    @media(max-width:760px){
+      .page{width:min(100% - 36px,620px);padding-top:14px}
+      main{padding-top:20px}
+      .hero-grid{grid-template-columns:1fr;min-height:0}
+      .identity{min-height:270px;padding:34px 27px 37px}
+      h1{font-size:clamp(5rem,15vw,7.4rem)}
+      .starburst{right:5%;top:-35px}
+      .artwork{min-height:285px;border-left:0;border-top:1px solid var(--line)}
+      .shape-stage{width:min(84%,420px)}
+      .skill-button{min-height:72px;padding:16px 12px 17px 17px;font-size:.78rem}
+      .skill-num{right:10px;top:10px;font-size:.82rem}
+      .control-strip{grid-template-columns:82px minmax(0,1fr) 142px;min-height:98px}
+      .index-cell{font-size:2.6rem}
+      .description-cell{padding:15px 16px;font-size:.77rem;line-height:1.55}
+      .next-cell{padding:10px}
+      .next-button{height:44px;gap:7px;font-size:.58rem}
+    }
+    @media(max-width:470px){
+      .page{width:calc(100% - 28px)}
+      .hero-grid{display:flex;flex-direction:column}
+      .identity{min-height:244px;padding:31px 19px 29px}
+      .eyebrow{margin-bottom:22px;font-size:.59rem;letter-spacing:.15em}
+      h1{font-size:clamp(4.2rem,17vw,5.4rem)}
+      .wire-badge{width:29px;height:29px}
+      .starburst{font-size:1.7rem;right:1%;top:-29px}
+      .artwork{min-height:225px}
+      .shape-stage{width:92%}
+      .skill-button{min-height:72px;padding:15px 6px 16px 7px;font-size:.65rem;text-align:center}
+      .skill-logo{width:16px;height:16px;margin-right:4px}
+      .skill-num{right:7px;top:8px;font-size:.72rem;-webkit-text-stroke:.8px var(--ink)}
+      .control-strip{grid-template-columns:60px minmax(0,1fr) 111px;min-height:100px}
+      .index-cell{font-size:2.1rem;-webkit-text-stroke:.8px var(--skill-color)}
+      .description-cell{padding:12px 11px;font-size:.69rem;line-height:1.5}
+      .next-cell{padding:8px}
+      .next-button{height:42px;gap:5px;font-size:.51rem;letter-spacing:.04em}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .shape{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#profile" aria-label="DG home">DG<span>.</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="toggle-mark" aria-hidden="true"></span><span id="themeLabel">Light mode</span></button>
+    </header>
+    <main id="profile">
+      <article class="profile-card" aria-labelledby="profileName">
+        <section class="hero-grid" aria-label="Profile">
+          <div class="identity">
+            <p class="eyebrow"><span>Frontend Developer</span><span class="elbow" aria-hidden="true">↰</span></p>
+            <div class="name-row">
+              <h1 id="profileName">Deepak<br>Gupta</h1>
+              <svg class="wire-badge" viewBox="0 0 40 40" fill="none" aria-label="Wireframe mark" role="img">
+                <path d="M20 2 37 12v16L20 38 3 28V12L20 2Z" stroke="currentColor" stroke-width="1"/>
+                <path d="M20 2v18m0 18V20M3 12l17 8 17-8M3 28l17-8 17 8" stroke="currentColor" stroke-width=".8"/>
+                <circle cx="20" cy="20" r="2" fill="currentColor"/>
+              </svg>
+              <span class="starburst" aria-hidden="true">✳</span>
+            </div>
+          </div>
+          <div class="artwork">
+            <svg class="hero-skill-logo" id="heroSkillLogo" viewBox="0 0 120 120" fill="none" role="img" aria-label="Next.js logo"></svg>
+            <!--
+              <defs>
+                <linearGradient id="inkGradient" x1="98" y1="82" x2="425" y2="309" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD4BF"/><stop offset="1" stop-color="#EFE88A"/></linearGradient>
+                <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="currentColor"/></pattern>
+              </defs>
+              <g class="shape shape-disc">
+                <path d="M103 244c0-20 48-36 107-36s107 16 107 36v20c0 20-48 36-107 36s-107-16-107-36v-20Z" fill="url(#inkGradient)" stroke="currentColor" stroke-width="1.4"/>
+                <ellipse cx="210" cy="244" rx="107" ry="36" fill="url(#inkGradient)" stroke="currentColor" stroke-width="1.4"/>
+                <ellipse cx="210" cy="244" rx="48" ry="16" fill="var(--paper)" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M103 244v20c0 20 48 36 107 36s107-16 107-36v-20" class="shape-line"/>
+              </g>
+              <g class="shape shape-cone">
+                <path d="m323 101 65 126-130-1 65-125Z" fill="url(#inkGradient)" stroke="currentColor" stroke-width="1.4"/>
+                <ellipse cx="323" cy="226" rx="65" ry="21" fill="url(#inkGradient)" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M323 101v125" class="shape-line" opacity=".5"/>
+              </g>
+              <g class="shape shape-prism">
+                <path d="m151 91 72-41 72 41v83l-72 42-72-42V91Z" fill="url(#inkGradient)" fill-opacity=".63" stroke="currentColor" stroke-width="1.4"/>
+                <path d="m151 91 72 42 72-42m-72 42v83m-72-125 72-42 72 42" class="shape-line"/>
+                <path d="M151 91 223 50l72 41v83l-72 42-72-42V91Z" fill="url(#dots)" opacity=".58"/>
+                <path d="m151 91 72 42 72-42m-72 42v83m-72-125 72-42 72 42" class="shape-line"/>
+              </g>
+            -->
+          </div>
+        </section>
+        <section class="skill-row" aria-label="Technical skills">
+          <button class="skill-button" type="button" data-skill="0" aria-pressed="true"><svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h4.1L20 20h-4.1L4 4Zm9.1 0H20v9.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/></svg><span>Next.js</span><span class="skill-num" aria-hidden="true">01.</span></button>
+          <button class="skill-button" type="button" data-skill="1" aria-pressed="false"><svg class="skill-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg><span>React</span><span class="skill-num" aria-hidden="true">02.</span></button>
+          <button class="skill-button" type="button" data-skill="2" aria-pressed="false"><svg class="skill-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="1" fill="#3178C6"/><path d="M5 8h7M8.5 8v9m5-1.2c.7.9 1.5 1.3 2.6 1.3 1.2 0 2-.6 2-1.5 0-2.4-4.7-1.1-4.7-4.2 0-1.5 1.2-2.6 3.1-2.6 1.2 0 2.2.4 3 1.2" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TypeScript</span><span class="skill-num" aria-hidden="true">03.</span></button>
+        </section>
+        <section class="control-strip" aria-label="Selected skill">
+          <div class="index-cell" id="skillIndex" aria-hidden="true">01.</div>
+          <div class="description-cell" id="skillDescription" aria-live="polite" aria-atomic="true">Server-rendered storefronts and page-speed improvements.</div>
+          <div class="next-cell"><button class="next-button" id="nextSkill" type="button"><span>Next skill</span><span class="arrow" aria-hidden="true">→</span></button></div>
+        </section>
+      </article>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const skillButtons = [...document.querySelectorAll('.skill-button')];
+      const index = document.getElementById('skillIndex');
+      const description = document.getElementById('skillDescription');
+      const nextButton = document.getElementById('nextSkill');
+      const heroSkillLogo = document.getElementById('heroSkillLogo');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const skills = [
+        { number: '01.', name: 'Next.js', description: 'Server-rendered storefronts and page-speed improvements.', lightColor: '#111111', darkColor: '#F4F4F4', ink: '#F4F4F4', darkInk: '#111111', logo: '<path d="M18 24h15l56 72H74L18 24Zm44 0h40v42" stroke="currentColor" stroke-width="7" stroke-linecap="square"/>' },
+        { number: '02.', name: 'React', description: 'Responsive storefront, checkout, and operations interfaces.', lightColor: '#61DAFB', darkColor: '#61DAFB', ink: '#111111', darkInk: '#111111', logo: '<g stroke="currentColor" stroke-width="3" fill="none"><ellipse cx="60" cy="60" rx="48" ry="18"/><ellipse cx="60" cy="60" rx="48" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="18" transform="rotate(120 60 60)"/><circle cx="60" cy="60" r="6" fill="currentColor"/></g>' },
+        { number: '03.', name: 'TypeScript', description: 'Typed frontend features and reliable application logic.', lightColor: '#3178C6', darkColor: '#3178C6', ink: '#FFFFFF', darkInk: '#FFFFFF', logo: '<rect x="10" y="18" width="100" height="84" rx="5" fill="#3178C6"/><path d="M27 42h42M48 42v42m14-5c5 5 10 7 16 7 8 0 13-4 13-10 0-15-30-7-30-26 0-9 7-15 19-15 7 0 13 2 18 6" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' }
+      ];
+      const themeKey = 'deepak-cyboro-theme';
+      let activeSkill = 0;
+
+      let theme = 'light';
+      try {
+        const savedTheme = localStorage.getItem(themeKey);
+        theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function setTheme(nextTheme) {
+        theme = nextTheme;
+        root.dataset.theme = theme;
+        const isDark = theme === 'dark';
+        themeButton.setAttribute('aria-pressed', String(isDark));
+        themeButton.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+        themeLabel.textContent = isDark ? 'Dark mode' : 'Light mode';
+        document.querySelector('meta[name="theme-color"]').content = isDark ? '#111111' : '#F4F4F4';
+        syncSkillColor();
+      }
+
+      function syncSkillColor() {
+        const skill = skills[activeSkill];
+        const isDark = theme === 'dark';
+        root.style.setProperty('--skill-color', isDark ? skill.darkColor : skill.lightColor);
+        root.style.setProperty('--skill-ink', isDark ? skill.darkInk : skill.ink);
+        heroSkillLogo.setAttribute('aria-label', `${skill.name} logo`);
+        heroSkillLogo.innerHTML = skill.logo;
+      }
+
+      setTheme(theme);
+      themeButton.addEventListener('click', () => {
+        setTheme(theme === 'light' ? 'dark' : 'light');
+        try { localStorage.setItem(themeKey, theme); } catch { /* The toggle remains usable without storage. */ }
+      });
+
+      function selectSkill(nextIndex) {
+        activeSkill = (nextIndex + skills.length) % skills.length;
+        heroSkillLogo.classList.remove('is-entering');
+        heroSkillLogo.classList.add('is-exiting');
+        syncSkillColor();
+        skillButtons.forEach((button, buttonIndex) => {
+          button.setAttribute('aria-pressed', String(buttonIndex === activeSkill));
+        });
+        description.classList.add('is-changing');
+        const update = () => {
+          index.textContent = skills[activeSkill].number;
+          description.textContent = skills[activeSkill].description;
+          description.classList.remove('is-changing');
+          heroSkillLogo.classList.remove('is-exiting');
+          heroSkillLogo.classList.add('is-entering');
+        };
+        if (reduceMotion.matches) update();
+        else window.setTimeout(update, 150);
+      }
+
+      skillButtons.forEach((button) => button.addEventListener('click', () => selectSkill(Number(button.dataset.skill))));
+      nextButton.addEventListener('click', () => selectSkill(activeSkill + 1));
+    })();
+  </script>
+</body>
+</html>
